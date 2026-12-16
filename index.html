@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0c10">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="REDLINE">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<title>CYBERDECK // REDLINE Engineering Terminal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --bg:#0a0c10;--panel:#15171c;--panel2:#20232a;--line:#383039;
+ --text:#f0ecec;--muted:#9a9297;--amber:#ed3948;--cyan:#ff5968;
+ --green:#8bd49a;--red:#ff4657;--radius:13px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 82% -8%,#40151c 0%,#171116 30%,var(--bg) 67%);color:var(--text);
+ font:14px/1.45 "Rajdhani","Segoe UI",system-ui,sans-serif;min-height:100vh}
+button{font:inherit;color:inherit;cursor:pointer}
+.shell{max-width:1440px;margin:auto;padding:22px 24px 40px}
+
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.12;
+ background-image:linear-gradient(#8e2934 1px,transparent 1px),linear-gradient(90deg,#8e2934 1px,transparent 1px);
+ background-size:42px 42px;mask-image:linear-gradient(to bottom,black,transparent 78%)}
+.shell{position:relative;z-index:1}
+.panel{box-shadow:inset 0 1px #ffffff05}
+.eyebrow{color:#ff5968}
+.nav-btn.active .ico{color:#ff5968}
+.tag{color:#ff7782;border-color:#71313b}
+
+header{display:flex;align-items:center;justify-content:space-between;gap:18px;border-bottom:1px solid var(--line);padding-bottom:17px}
+.brand{display:flex;align-items:center;gap:13px}
+.mark{width:42px;height:42px;border:1px solid var(--amber);display:grid;place-items:center;color:var(--amber);box-shadow:0 0 18px #ed394822,inset 0 0 12px #ed394811;font-weight:900;font-size:18px;clip-path:polygon(0 0,100% 0,100% 76%,76% 100%,0 100%)}
+h1{font-family:"Rajdhani",sans-serif;font-size:22px;letter-spacing:.24em;margin:0;font-weight:700;text-transform:uppercase}
+.sub{font-family:"Share Tech Mono",monospace;font-size:9px;color:var(--muted);letter-spacing:.16em;margin-top:3px}
+.header-right{display:flex;align-items:center;gap:18px;color:var(--muted);font-size:11px;letter-spacing:.08em}
+.live{color:var(--green)}.live:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:7px;box-shadow:0 0 10px #7bd88f88}
+.layout{display:grid;grid-template-columns:218px minmax(0,1fr);gap:22px;margin-top:22px}
+nav{background:#111116;border:1px solid var(--line);border-radius:var(--radius);padding:12px;height:max-content;position:sticky;top:16px}
+.nav-label{font-family:"Share Tech Mono",monospace;font-size:9px;letter-spacing:.18em;color:#687985;padding:9px 10px 7px}
+.nav-btn{width:100%;display:flex;align-items:center;gap:12px;padding:11px 12px;border:0;background:transparent;border-radius:8px;text-align:left;color:#9eacb6;margin:2px 0;font-size:12px}
+.nav-btn .ico{width:18px;text-align:center;color:#8294a0;font-size:15px}
+.nav-btn.active{background:#301a20;color:#fff;box-shadow:inset 3px 0 var(--amber),0 0 18px #ed394811}
+.nav-btn.active .ico{color:var(--amber)}
+.nav-foot{border-top:1px solid var(--line);margin-top:14px;padding:14px 10px 5px;color:var(--muted);font-size:10px}
+main{min-width:0}
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;margin:2px 0 18px;gap:12px}
+.eyebrow{font-size:10px;letter-spacing:.2em;color:var(--amber);margin-bottom:5px}
+h2{font-family:"Rajdhani",sans-serif;font-size:29px;letter-spacing:.08em;margin:0;font-weight:700;text-transform:uppercase}
+.page-desc{color:var(--muted);font-size:12px;margin-top:4px}
+.time{text-align:right;color:var(--muted);font-size:10px;letter-spacing:.1em}
+.time strong{display:block;color:var(--text);font-size:20px;font-weight:500;letter-spacing:.04em}
+.grid{display:grid;gap:13px}
+.metrics{grid-template-columns:repeat(4,minmax(0,1fr))}
+.panel{background:linear-gradient(145deg,#1b1b21,#111216);border:1px solid var(--line);border-radius:var(--radius);padding:16px;min-width:0}
+.metric-label{font-family:"Share Tech Mono",monospace;color:var(--muted);font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+.metric-value{font-family:"Rajdhani",sans-serif;font-size:29px;margin:9px 0 3px;font-weight:700;letter-spacing:.06em}
+.metric-note{font-family:"Share Tech Mono",monospace;font-size:9px;color:var(--muted)}
+.accent{color:var(--cyan)}.amber{color:var(--amber)}.green{color:var(--green)}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin:22px 0 10px}
+.section-title h3{font-family:"Share Tech Mono",monospace;font-size:10px;letter-spacing:.16em;margin:0;color:#c4d0d7;font-weight:650}
+.section-title span{font-size:10px;color:var(--muted)}
+.main-grid{grid-template-columns:minmax(0,1.65fr) minmax(230px,1fr)}
+.chart-panel{height:230px;position:relative;overflow:hidden}
+canvas{width:100%;height:160px;display:block;margin-top:10px}
+.chart-legend{display:flex;gap:16px;color:var(--muted);font-size:10px}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px}
+.status-row{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #23303a;font-size:11px}
+.status-row:last-child{border:0}.status-row span:first-child{color:var(--muted)}
+.status-value{color:var(--green)}
+.project-list{display:grid;gap:9px}
+.project{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px;background:#111920;border:1px solid #24313b;border-radius:9px}
+.project strong{font-size:12px;display:block}.project small{color:var(--muted);font-size:10px}
+.tag{font-size:9px;letter-spacing:.08em;border:1px solid #3a4a54;color:var(--cyan);padding:4px 7px;border-radius:5px;white-space:nowrap}
+.tag.amber-tag{color:var(--amber);border-color:#66502e}
+.action{border:1px solid var(--line);background:#241a20;border-radius:7px;padding:8px 11px;font-size:10px;letter-spacing:.06em}
+.action:hover{border-color:var(--amber);color:#ff7882}
+.pages{display:none}.pages.active{display:block}
+.tile-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tile{padding:17px;min-height:130px}
+.tile h3{margin:0 0 7px;font-size:13px}.tile p{color:var(--muted);font-size:11px;margin:0 0 13px}
+.big-reading{font-size:30px;color:var(--cyan);margin:10px 0}
+.terminal-box{background:#080d11;border:1px solid #263741;border-radius:9px;padding:15px;font:12px/1.8 "Share Tech Mono",Consolas,monospace;color:#a9e8b5;min-height:210px;white-space:pre-wrap}
+.terminal-line{color:var(--amber)}
+.input-row{display:flex;gap:8px;margin-top:10px}
+input{min-width:0;flex:1;background:#0b1116;border:1px solid var(--line);border-radius:7px;padding:10px;color:var(--text);font:12px "Share Tech Mono",Consolas,monospace}
+.notice{border-left:2px solid var(--amber);padding:10px 12px;background:#291519;color:#e3b8bd;font-size:11px;border-radius:0 7px 7px 0;margin-top:12px}
+.setting{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);font-size:12px}
+footer{margin-top:25px;border-top:1px solid var(--line);padding-top:12px;display:flex;justify-content:space-between;color:#647581;font-size:9px;letter-spacing:.1em}
+.mobile-nav{display:none}
+@media(max-width:850px){.layout{grid-template-columns:1fr}nav{position:static;display:flex;overflow:auto;gap:4px;padding:7px}.nav-label,.nav-foot{display:none}.nav-btn{white-space:nowrap;width:auto;flex:0 0 auto;padding:9px 11px}.nav-btn .ico{display:none}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.main-grid{grid-template-columns:1fr}}
+@media(max-width:520px){.shell{padding:14px 12px 28px}header{align-items:flex-start}.header-right{display:none}h1{font-size:16px}.layout{gap:12px;margin-top:13px}.page-head{align-items:flex-start}h2{font-size:21px}.time strong{font-size:16px}.metrics{gap:8px}.panel{padding:12px}.metric-value{font-size:21px}.tile-grid{grid-template-columns:1fr}footer{font-size:8px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header>
+ <div class="brand"><div class="mark">CD</div><div><h1>CYBERDECK</h1><div class="sub">AEROSPACE SYSTEMS TERMINAL // REDLINE V1.1</div></div></div>
+ <div class="header-right"><span class="live">LOCAL INTERFACE</span><span>BUILD 001</span><span id="headerDate">-- --- ----</span></div>
+</header>
+<div class="layout">
+<nav aria-label="Main navigation">
+ <div class="nav-label">OPERATIONS</div>
+ <button class="nav-btn active" data-page="command"><span class="ico">⌂</span>COMMAND</button>
+ <button class="nav-btn" data-page="telemetry"><span class="ico">⌁</span>TELEMETRY</button>
+ <button class="nav-btn" data-page="workshop"><span class="ico">▦</span>WORKSHOP</button>
+ <div class="nav-label">SYSTEMS</div>
+ <button class="nav-btn" data-page="terminal"><span class="ico">›_</span>TERMINAL</button>
+ <button class="nav-btn" data-page="jarvis"><span class="ico">◈</span>JARVIS</button>
+ <button class="nav-btn" data-page="system"><span class="ico">⚙</span>SYSTEM</button>
+ <div class="nav-foot">OPERATOR: YOU<br>MODE: DEVELOPMENT<br>CORE: NOT CONNECTED</div>
+</nav>
+<main>
+<section class="pages active" id="page-command">
+ <div class="page-head"><div><div class="eyebrow">01 / OVERVIEW</div><h2>Command centre</h2><div class="page-desc">Your engineering workspace at a glance.</div></div><div class="time"><span>LOCAL TIME</span><strong id="clock">--:--:--</strong><span id="date">LOADING DATE</span></div></div>
+ <div class="grid metrics">
+  <div class="panel"><div class="metric-label">Core connection</div><div class="metric-value amber">OFFLINE</div><div class="metric-note">Raspberry Pi not configured</div></div>
+  <div class="panel"><div class="metric-label">Active projects</div><div class="metric-value">02</div><div class="metric-note">Workspace entries loaded</div></div>
+  <div class="panel"><div class="metric-label">Telemetry</div><div class="metric-value accent">DEMO</div><div class="metric-note">Simulated readings only</div></div>
+  <div class="panel"><div class="metric-label">System status</div><div class="metric-value green">READY</div><div class="metric-note">Interface running locally</div></div>
+ </div>
+ <div class="section-title"><h3>LIVE TELEMETRY PREVIEW</h3><span>SIMULATED DATA</span></div>
+ <div class="grid main-grid">
+  <div class="panel chart-panel"><div class="chart-legend"><span><i class="dot" style="background:var(--cyan)"></i>Sensor A</span><span><i class="dot" style="background:var(--amber)"></i>Sensor B</span></div><canvas id="chart" width="700" height="190"></canvas></div>
+  <div class="panel"><div class="section-title" style="margin:0 0 7px"><h3>SUBSYSTEM STATUS</h3><span>LOCAL</span></div>
+   <div class="status-row"><span>Interface</span><b class="status-value">ONLINE</b></div><div class="status-row"><span>Backend</span><b class="amber">NOT INSTALLED</b></div><div class="status-row"><span>Arduino link</span><b class="amber">DISCONNECTED</b></div><div class="status-row"><span>JARVIS service</span><b class="amber">STANDBY</b></div><div class="status-row"><span>Storage</span><b class="status-value">BROWSER</b></div>
+  </div>
+ </div>
+ <div class="section-title"><h3>PROJECT QUICK ACCESS</h3><button class="action" onclick="showPage('workshop')">OPEN WORKSHOP ↗</button></div>
+ <div class="project-list">
+  <div class="project"><div><strong>PROJECT AIRSTREAM</strong><small>Desktop wind tunnel · Electronics & testing</small></div><span class="tag">IN DEVELOPMENT</span></div>
+  <div class="project"><div><strong>JARVIS</strong><small>Personal AI assistant · Python</small></div><span class="tag amber-tag">PLANNED INTEGRATION</span></div>
+ </div>
+</section>
+
+<section class="pages" id="page-telemetry">
+ <div class="page-head"><div><div class="eyebrow">02 / INSTRUMENTATION</div><h2>Telemetry</h2><div class="page-desc">Live-style instrument panel using demonstration values.</div></div><span class="tag">DEMO MODE</span></div>
+ <div class="grid metrics">
+  <div class="panel"><div class="metric-label">Fan speed</div><div class="metric-value accent" id="rpm">1240 <small style="font-size:12px">RPM</small></div><div class="metric-note">Simulated tachometer</div></div>
+  <div class="panel"><div class="metric-label">Air temperature</div><div class="metric-value">22.4°</div><div class="metric-note">°C · simulated</div></div>
+  <div class="panel"><div class="metric-label">Pressure</div><div class="metric-value">101.3</div><div class="metric-note">kPa · simulated</div></div>
+  <div class="panel"><div class="metric-label">Input level</div><div class="metric-value amber">64%</div><div class="metric-note">Simulated potentiometer</div></div>
+ </div>
+ <div class="section-title"><h3>TEST SIGNAL</h3><span>UPDATES AUTOMATICALLY</span></div>
+ <div class="panel chart-panel"><div class="chart-legend"><span><i class="dot" style="background:var(--cyan)"></i>Channel A</span><span><i class="dot" style="background:var(--amber)"></i>Channel B</span></div><canvas id="chart2" width="900" height="190"></canvas></div>
+ <div class="notice">Demonstration data only. No physical sensors or equipment are connected at this stage.</div>
+</section>
+
+<section class="pages" id="page-workshop">
+ <div class="page-head"><div><div class="eyebrow">03 / ENGINEERING</div><h2>Workshop</h2><div class="page-desc">Projects, experiments and technical workspace.</div></div><span class="tag">2 PROJECTS</span></div>
+ <div class="project-list">
+  <div class="panel"><div class="eyebrow">PROJECT 001</div><h3>PROJECT AIRSTREAM</h3><p class="page-desc">Desktop wind tunnel development, fan control, Arduino electronics and experimental airflow testing.</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><span class="tag">ARDUINO</span><span class="tag">MECHANICAL</span><span class="tag">TESTING</span></div></div>
+  <div class="panel"><div class="eyebrow">PROJECT 002</div><h3>JARVIS</h3><p class="page-desc">Personal assistant platform. Future integration with the CYBERDECK interface and Raspberry Pi core.</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><span class="tag">PYTHON</span><span class="tag">AI</span><span class="tag">VOICE</span></div></div>
+ </div>
+ <div class="section-title"><h3>WORKSPACE NOTES</h3><span>LOCAL BROWSER STORAGE</span></div>
+ <div class="panel"><textarea id="notes" style="width:100%;min-height:125px;background:#0b1116;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:12px;font:12px/1.5 "Share Tech Mono",Consolas,monospace" placeholder="Record an experiment, idea or next step..."></textarea><div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><span id="saveStatus" class="metric-note">Notes stay in this browser on this device.</span><button class="action" onclick="saveNotes()">SAVE NOTES</button></div></div>
+</section>
+
+<section class="pages" id="page-terminal">
+ <div class="page-head"><div><div class="eyebrow">04 / COMPUTE</div><h2>Terminal</h2><div class="page-desc">Future command interface for your Raspberry Pi.</div></div><span class="tag amber-tag">NOT CONNECTED</span></div>
+ <div class="terminal-box"><span class="terminal-line">CYBERDECK TERMINAL [SIMULATION]</span>
+REDLINE BUILD 002 · Local interface mode
+No remote host configured.
+
+Type <span style="color:#fff">help</span> to view available demo commands.
+
+<span id="terminalOutput">operator@cyberdeck:~$ _</span></div>
+ <div class="input-row"><input id="terminalInput" placeholder="Enter a demo command..." autocomplete="off"><button class="action" onclick="runDemoCommand()">EXECUTE</button></div>
+ <div class="notice">This is a safe visual simulation, not a real operating-system shell. It cannot execute commands on your computer. Remote access will be added later using authenticated SSH.</div>
+</section>
+
+<section class="pages" id="page-jarvis">
+ <div class="page-head"><div><div class="eyebrow">05 / ASSISTANT</div><h2>JARVIS</h2><div class="page-desc">Personal assistant integration module.</div></div><span class="tag amber-tag">STANDBY</span></div>
+ <div class="panel" style="text-align:center;padding:35px 18px">
+  <div style="width:86px;height:86px;border:1px solid var(--cyan);border-radius:50%;display:grid;place-items:center;margin:0 auto 18px;box-shadow:0 0 30px #ff596822;color:var(--cyan);font-size:31px">◈</div>
+  <div class="eyebrow">ASSISTANT CORE</div><h3 style="font-size:20px;margin:5px 0 8px">Awaiting integration</h3><p class="page-desc" style="max-width:430px;margin:0 auto 18px">The JARVIS module will eventually connect your voice assistant, project knowledge and engineering tools.</p><span class="tag">CORE NOT CONFIGURED</span>
+ </div>
+ <div class="section-title"><h3>PLANNED CAPABILITIES</h3></div>
+ <div class="grid tile-grid"><div class="panel tile"><h3>Voice interface</h3><p>Microphone input and spoken responses.</p></div><div class="panel tile"><h3>Project knowledge</h3><p>Search and retrieve your engineering notes.</p></div><div class="panel tile"><h3>Hardware status</h3><p>Ask for sensor readings and project status.</p></div><div class="panel tile"><h3>Task assistance</h3><p>Help organise experiments and development tasks.</p></div></div>
+</section>
+
+<section class="pages" id="page-system">
+ <div class="page-head"><div><div class="eyebrow">06 / CONFIGURATION</div><h2>System</h2><div class="page-desc">Interface diagnostics and configuration.</div></div><span class="tag">BUILD 001</span></div>
+ <div class="panel">
+  <div class="setting"><span>Interface version</span><b>1.0.0 / BUILD 001</b></div>
+  <div class="setting"><span>Operating mode</span><b class="green">LOCAL PREVIEW</b></div>
+  <div class="setting"><span>Backend server</span><b class="amber">NOT CONFIGURED</b></div>
+  <div class="setting"><span>Raspberry Pi core</span><b class="amber">NOT CONNECTED</b></div>
+  <div class="setting"><span>Data persistence</span><b>BROWSER LOCAL STORAGE</b></div>
+  <div class="setting"><span>Network access</span><b>NONE</b></div>
+ </div>
+ <div class="section-title"><h3>DEVELOPMENT CHECKLIST</h3></div>
+ <div class="panel">
+  <div class="status-row"><span>Interface prototype</span><b class="status-value">COMPLETE</b></div>
+  <div class="status-row"><span>Responsive layout</span><b class="status-value">ENABLED</b></div>
+  <div class="status-row"><span>Raspberry Pi backend</span><b class="amber">PENDING</b></div>
+  <div class="status-row"><span>Hardware telemetry</span><b class="amber">PENDING</b></div>
+  <div class="status-row"><span>Secure remote access</span><b class="amber">PENDING</b></div>
+ </div>
+</section>
+<footer><span>CYBERDECK // REDLINE ENGINEERING SYSTEMS</span><span>REDLINE BUILD 002 · NO HARDWARE LINK</span></footer>
+</main>
+</div>
+</div>
+<script>
+const pages=['command','telemetry','workshop','terminal','jarvis','system'];
+function showPage(name){
+ document.querySelectorAll('.pages').forEach(p=>p.classList.toggle('active',p.id==='page-'+name));
+ document.querySelectorAll('.nav-btn').forEach(b=>b.classList.toggle('active',b.dataset.page===name));
+}
+document.querySelectorAll('.nav-btn').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function tick(){
+ const d=new Date();
+ document.getElementById('clock').textContent=d.toLocaleTimeString('en-GB');
+ document.getElementById('date').textContent=d.toLocaleDateString('en-GB',{weekday:'short',day:'2-digit',month:'short',year:'numeric'}).toUpperCase();
+ document.getElementById('headerDate').textContent=d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}).toUpperCase();
+}
+tick();setInterval(tick,1000);
+function drawChart(id,phase=0){
+ const c=document.getElementById(id);if(!c)return;
+ const ctx=c.getContext('2d'),w=c.width,h=c.height;ctx.clearRect(0,0,w,h);
+ ctx.strokeStyle='#263541';ctx.lineWidth=1;
+ for(let i=1;i<5;i++){let y=i*h/5;ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke()}
+ function line(col,offset,amp){ctx.beginPath();ctx.strokeStyle=col;ctx.lineWidth=2;
+  for(let x=0;x<w;x+=3){let y=h*.52+Math.sin(x*.025+phase+offset)*amp+Math.sin(x*.009+offset)*amp*.35;
+   if(x===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)}ctx.stroke()}
+ line('#ff5968',0,31);line('#9f2635',2.1,20);
+}
+let phase=0;function updateCharts(){phase+=.12;drawChart('chart',phase);drawChart('chart2',phase);document.getElementById('rpm').innerHTML=(1200+Math.round(90*Math.sin(phase))).toLocaleString()+' <small style="font-size:12px">RPM</small>'}
+updateCharts();setInterval(updateCharts,900);
+function saveNotes(){localStorage.setItem('cyberdeck-notes',document.getElementById('notes').value);document.getElementById('saveStatus').textContent='Saved locally · '+new Date().toLocaleTimeString('en-GB')}
+document.getElementById('notes').value=localStorage.getItem('cyberdeck-notes')||'';
+function runDemoCommand(){
+ const input=document.getElementById('terminalInput'),out=document.getElementById('terminalOutput'),cmd=input.value.trim().toLowerCase();
+ if(!cmd)return;
+ let response;
+ if(cmd==='help')response='Available demo commands: help, status, projects, clear, date';
+ else if(cmd==='status')response='Interface: ONLINE\\nBackend: NOT CONFIGURED\\nHardware: DISCONNECTED';
+ else if(cmd==='projects')response='PROJECT AIRSTREAM — IN DEVELOPMENT\\nJARVIS — PLANNED INTEGRATION';
+ else if(cmd==='date')response=new Date().toString();
+ else if(cmd==='clear'){out.textContent='operator@cyberdeck:~$ _';input.value='';return}
+ else response='Command not recognised. Type help.';
+ out.textContent='operator@cyberdeck:~$ '+cmd+'\\n'+response+'\\n\\noperator@cyberdeck:~$ _';input.value='';
+}
+document.getElementById('terminalInput').addEventListener('keydown',e=>{if(e.key==='Enter')runDemoCommand()});
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js").catch(err =>
+      console.warn("Service worker registration failed:", err)
+    );
+  });
+}
+</script>
+</body>
+</html>

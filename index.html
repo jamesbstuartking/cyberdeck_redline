@@ -95,6 +95,38 @@ input{min-width:0;flex:1;background:#0b1116;border:1px solid var(--line);border-
 .setting{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line);font-size:12px}
 footer{margin-top:25px;border-top:1px solid var(--line);padding-top:12px;display:flex;justify-content:space-between;color:#647581;font-size:9px;letter-spacing:.1em}
 .mobile-nav{display:none}
+
+.attitude-panel{margin-bottom:14px;border-color:#63303a;background:linear-gradient(145deg,#1b171d,#111216)}
+.instrument-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.instrument-head h3{font-family:"Rajdhani",sans-serif;font-size:21px;letter-spacing:.12em;margin:0 0 3px}
+.attitude-layout{display:grid;grid-template-columns:minmax(220px,1fr) minmax(180px,.8fr);align-items:center;gap:20px;padding:18px 4px}
+.attitude-wrap{display:flex;justify-content:center;align-items:center}
+.attitude-ring{width:min(100%,300px);aspect-ratio:1;border-radius:50%;padding:10px;position:relative;border:2px solid #9e303d;box-shadow:0 0 0 5px #2b171d,0 0 28px #ed394822,inset 0 0 18px #ed394822;background:#101116}
+.attitude-window{width:100%;height:100%;border-radius:50%;overflow:hidden;position:relative;background:#222;clip-path:circle(50%)}
+.horizon-scene{position:absolute;inset:-55%;transform-origin:center;will-change:transform}
+.sky{position:absolute;left:0;top:0;width:100%;height:50%;background:linear-gradient(#24607c,#5b91a6)}
+.ground{position:absolute;left:0;top:50%;width:100%;height:50%;background:linear-gradient(#80543b,#3e2924)}
+.horizon-line{position:absolute;left:0;top:50%;width:100%;height:2px;background:#fff;box-shadow:0 0 5px #fff}
+.pitch-ladder{position:absolute;left:0;top:50%;width:100%;height:1px}
+.ladder{position:absolute;left:50%;transform:translate(-50%,-50%);width:52px;text-align:center;color:#fff;font:12px "Share Tech Mono",monospace;text-shadow:0 1px 3px #000}
+.l1{top:-62px}.l2{top:-31px}.l3{top:31px}.l4{top:62px}
+.aircraft-mark{position:absolute;width:78%;height:34%;left:11%;top:33%;filter:drop-shadow(0 1px 2px #000)}
+.ring-mark{position:absolute;color:#e7c8cc;font:10px "Share Tech Mono",monospace}
+.ring-mark.top{top:8px;left:50%;transform:translateX(-50%)}
+.ring-mark.left{left:9px;top:50%;transform:translateY(-50%)}
+.ring-mark.right{right:9px;top:50%;transform:translateY(-50%)}
+.attitude-readings{display:grid;gap:10px}
+.reading-box{background:#0d1116;border:1px solid #3b2a31;border-radius:8px;padding:11px 13px}
+.reading-box span{display:block;color:#a99ba0;font:10px "Share Tech Mono",monospace;letter-spacing:.12em}
+.reading-box strong{display:block;color:#ff5968;font:700 27px "Rajdhani",sans-serif;letter-spacing:.06em;margin:2px 0}
+.reading-box small{color:#77838b;font:9px "Share Tech Mono",monospace}
+.reading-box .orientation-text{font-size:17px;color:#e7dfe1}
+.instrument-controls{display:flex;gap:8px;flex-wrap:wrap;border-top:1px solid #39262d;padding-top:13px}
+.primary-action{border-color:#a93240;background:#4a1c25;color:#fff}
+.primary-action:hover{background:#65232f;color:#fff}
+.action:disabled{opacity:.38;cursor:not-allowed}
+@media(max-width:650px){.attitude-layout{grid-template-columns:1fr;gap:14px}.attitude-ring{width:min(78vw,280px)}.attitude-readings{grid-template-columns:repeat(2,minmax(0,1fr))}.reading-box:last-child{grid-column:1/-1}.instrument-head h3{font-size:18px}}
+
 @media(max-width:850px){.layout{grid-template-columns:1fr}nav{position:static;display:flex;overflow:auto;gap:4px;padding:7px}.nav-label,.nav-foot{display:none}.nav-btn{white-space:nowrap;width:auto;flex:0 0 auto;padding:9px 11px}.nav-btn .ico{display:none}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.main-grid{grid-template-columns:1fr}}
 @media(max-width:520px){.shell{padding:14px 12px 28px}header{align-items:flex-start}.header-right{display:none}h1{font-size:16px}.layout{gap:12px;margin-top:13px}.page-head{align-items:flex-start}h2{font-size:21px}.time strong{font-size:16px}.metrics{gap:8px}.panel{padding:12px}.metric-value{font-size:21px}.tile-grid{grid-template-columns:1fr}footer{font-size:8px}}
 </style>
@@ -142,6 +174,44 @@ footer{margin-top:25px;border-top:1px solid var(--line);padding-top:12px;display
 
 <section class="pages" id="page-telemetry">
  <div class="page-head"><div><div class="eyebrow">02 / INSTRUMENTATION</div><h2>Telemetry</h2><div class="page-desc">Live-style instrument panel using demonstration values.</div></div><span class="tag">DEMO MODE</span></div>
+ <div class="panel attitude-panel">
+  <div class="instrument-head">
+   <div><div class="eyebrow">INSTRUMENT 001 / MOTION SENSING</div><h3>ATTITUDE INDICATOR</h3><div class="metric-note">DEVICE ORIENTATION · LIVE SENSOR INPUT</div></div>
+   <span id="sensorState" class="tag amber-tag">SENSOR LOCKED</span>
+  </div>
+  <div class="attitude-layout">
+   <div class="attitude-wrap">
+    <div class="attitude-ring">
+     <div class="attitude-window">
+      <div id="horizonScene" class="horizon-scene">
+       <div class="sky"></div><div class="ground"></div>
+       <div class="horizon-line"></div>
+       <div class="pitch-ladder">
+        <span class="ladder l1">＋20</span><span class="ladder l2">＋10</span>
+        <span class="ladder l3">－10</span><span class="ladder l4">－20</span>
+       </div>
+      </div>
+      <svg class="aircraft-mark" viewBox="0 0 220 90" aria-hidden="true">
+       <path d="M8 42 H78 L94 50 H126 L142 42 H212" fill="none" stroke="#f4f4f4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+       <path d="M110 34 V56" stroke="#ed3948" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+     </div>
+     <div class="ring-mark top">0</div><div class="ring-mark left">−90</div><div class="ring-mark right">+90</div>
+    </div>
+   </div>
+   <div class="attitude-readings">
+    <div class="reading-box"><span>PITCH</span><strong id="pitchValue">— —.-°</strong><small>DEGREES</small></div>
+    <div class="reading-box"><span>ROLL</span><strong id="rollValue">— —.-°</strong><small>DEGREES</small></div>
+    <div class="reading-box"><span>ORIENTATION</span><strong id="orientationValue" class="orientation-text">WAITING</strong><small id="sensorDetail">No sensor data received</small></div>
+   </div>
+  </div>
+  <div class="instrument-controls">
+   <button class="action primary-action" id="enableSensors">INITIALISE SENSORS</button>
+   <button class="action" id="calibrateSensors" disabled>SET ZERO REFERENCE</button>
+   <button class="action" id="resetCalibration" disabled>RESET</button>
+  </div>
+  <div id="sensorMessage" class="notice">Place the iPhone in a safe position. Initialise sensors and allow motion/orientation access if Safari asks. This instrument is for experiments, not aircraft navigation.</div>
+ </div>
  <div class="grid metrics">
   <div class="panel"><div class="metric-label">Fan speed</div><div class="metric-value accent" id="rpm">1240 <small style="font-size:12px">RPM</small></div><div class="metric-note">Simulated tachometer</div></div>
   <div class="panel"><div class="metric-label">Air temperature</div><div class="metric-value">22.4°</div><div class="metric-note">°C · simulated</div></div>
@@ -160,7 +230,7 @@ footer{margin-top:25px;border-top:1px solid var(--line);padding-top:12px;display
   <div class="panel"><div class="eyebrow">PROJECT 002</div><h3>JARVIS</h3><p class="page-desc">Personal assistant platform. Future integration with the CYBERDECK interface and Raspberry Pi core.</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><span class="tag">PYTHON</span><span class="tag">AI</span><span class="tag">VOICE</span></div></div>
  </div>
  <div class="section-title"><h3>WORKSPACE NOTES</h3><span>LOCAL BROWSER STORAGE</span></div>
- <div class="panel"><textarea id="notes" style="width:100%;min-height:125px;background:#0b1116;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:12px;font:12px/1.5 "Share Tech Mono",Consolas,monospace" placeholder="Record an experiment, idea or next step..."></textarea><div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><span id="saveStatus" class="metric-note">Notes stay in this browser on this device.</span><button class="action" onclick="saveNotes()">SAVE NOTES</button></div></div>
+ <div class="panel"><textarea id="notes" style="width:100%;min-height:125px;background:#0b1116;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:12px;font:12px/1.5 'Share Tech Mono',Consolas,monospace" placeholder="Record an experiment, idea or next step..."></textarea><div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><span id="saveStatus" class="metric-note">Notes stay in this browser on this device.</span><button class="action" onclick="saveNotes()">SAVE NOTES</button></div></div>
 </section>
 
 <section class="pages" id="page-terminal">
@@ -242,14 +312,90 @@ function runDemoCommand(){
  if(!cmd)return;
  let response;
  if(cmd==='help')response='Available demo commands: help, status, projects, clear, date';
- else if(cmd==='status')response='Interface: ONLINE\\nBackend: NOT CONFIGURED\\nHardware: DISCONNECTED';
- else if(cmd==='projects')response='PROJECT AIRSTREAM — IN DEVELOPMENT\\nJARVIS — PLANNED INTEGRATION';
+ else if(cmd==='status')response='Interface: ONLINE\nBackend: NOT CONFIGURED\nHardware: DISCONNECTED';
+ else if(cmd==='projects')response='PROJECT AIRSTREAM — IN DEVELOPMENT\nJARVIS — PLANNED INTEGRATION';
  else if(cmd==='date')response=new Date().toString();
  else if(cmd==='clear'){out.textContent='operator@cyberdeck:~$ _';input.value='';return}
  else response='Command not recognised. Type help.';
- out.textContent='operator@cyberdeck:~$ '+cmd+'\\n'+response+'\\n\\noperator@cyberdeck:~$ _';input.value='';
+ out.textContent='operator@cyberdeck:~$ '+cmd+'\n'+response+'\n\noperator@cyberdeck:~$ _';input.value='';
 }
 document.getElementById('terminalInput').addEventListener('keydown',e=>{if(e.key==='Enter')runDemoCommand()});
+
+// REDLINE Instrument 001: Device orientation attitude indicator.
+(() => {
+ const stateEl = document.getElementById("sensorState");
+ if (!stateEl) return;
+ const pitchEl = document.getElementById("pitchValue");
+ const rollEl = document.getElementById("rollValue");
+ const orientEl = document.getElementById("orientationValue");
+ const detailEl = document.getElementById("sensorDetail");
+ const messageEl = document.getElementById("sensorMessage");
+ const scene = document.getElementById("horizonScene");
+ const enableBtn = document.getElementById("enableSensors");
+ const calibrateBtn = document.getElementById("calibrateSensors");
+ const resetBtn = document.getElementById("resetCalibration");
+ let latest = null, zeroPitch = 0, zeroRoll = 0;
+
+ function signed(v){return (v >= 0 ? "+" : "") + v.toFixed(1) + "°";}
+ function render(){
+   if (!latest) return;
+   const pitch = latest.pitch - zeroPitch;
+   const roll = latest.roll - zeroRoll;
+   pitchEl.textContent = signed(pitch);
+   rollEl.textContent = signed(roll);
+   orientEl.textContent = Math.abs(pitch) < 5 && Math.abs(roll) < 5 ? "LEVEL" :
+      (Math.abs(pitch) > Math.abs(roll) ? (pitch > 0 ? "NOSE UP" : "NOSE DOWN") : (roll > 0 ? "RIGHT BANK" : "LEFT BANK"));
+   scene.style.transform = `translateY(${Math.max(-100,Math.min(100,pitch*2.2))}px) rotate(${-roll}deg)`;
+ }
+ function onOrientation(e){
+   if (e.beta === null || e.gamma === null) {
+     messageEl.textContent = "Orientation data is unavailable from this browser or device.";
+     return;
+   }
+   latest = {pitch:e.beta, roll:e.gamma};
+   stateEl.textContent = "SENSOR ACTIVE";
+   stateEl.className = "tag";
+   detailEl.textContent = "DeviceOrientationEvent · live";
+   render();
+   calibrateBtn.disabled = false;
+   resetBtn.disabled = false;
+ }
+ async function enable(){
+   enableBtn.disabled = true;
+   messageEl.textContent = "Requesting access to device orientation sensors…";
+   try {
+     if (typeof DeviceOrientationEvent === "undefined") {
+       throw new Error("This browser does not expose device orientation events.");
+     }
+     if (typeof DeviceOrientationEvent.requestPermission === "function") {
+       const permission = await DeviceOrientationEvent.requestPermission();
+       if (permission !== "granted") throw new Error("Motion/orientation permission was not granted.");
+     }
+     window.addEventListener("deviceorientation", onOrientation, true);
+     stateEl.textContent = "WAITING FOR DATA";
+     stateEl.className = "tag amber-tag";
+     messageEl.textContent = "Permission granted. Move or gently tilt the iPhone to generate readings. If no readings appear, check Safari motion/orientation permissions.";
+     enableBtn.textContent = "SENSORS INITIALISED";
+   } catch(err) {
+     stateEl.textContent = "SENSOR UNAVAILABLE";
+     stateEl.className = "tag amber-tag";
+     messageEl.textContent = err.message + " Open this page in Safari on the iPhone and try again.";
+     enableBtn.disabled = false;
+   }
+ }
+ enableBtn.addEventListener("click", enable);
+ calibrateBtn.addEventListener("click", () => {
+   if (!latest) return;
+   zeroPitch = latest.pitch; zeroRoll = latest.roll;
+   render();
+   messageEl.textContent = "Zero reference set to the iPhone's current orientation.";
+ });
+ resetBtn.addEventListener("click", () => {
+   zeroPitch = 0; zeroRoll = 0; render();
+   messageEl.textContent = "Calibration offset reset. Readings now use the device's raw orientation angles.";
+ });
+})();
+
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("./service-worker.js").catch(err =>
